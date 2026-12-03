@@ -68,6 +68,22 @@ You can view the [demo](https://svelte-fuse.vercel.app/) and its [source code](h
 </ul>
 ```
 
+#### `createFuse` Options & Return Value
+
+| Option          | Type                                             | Description                                         |
+| --------------- | ------------------------------------------------ | --------------------------------------------------- |
+| `list`          | `MaybeGetter<ReadonlyArray<T>>`                  | The list of items to search.                        |
+| `options`       | `MaybeGetter<IFuseOptions<T> \| undefined>`      | Optional Fuse.js options.                           |
+| `query`         | `MaybeGetter<string \| Expression \| undefined>` | Optional reactive search query.                     |
+| `searchOptions` | `MaybeGetter<FuseSearchOptions \| undefined>`    | Optional Fuse.js search options (e.g. `{ limit }`). |
+| `index`         | `MaybeGetter<FuseIndex<T> \| undefined>`         | Optional pre-generated Fuse.js index.               |
+
+Returns a `FuseController<T>` object:
+
+- `result`: reactive `FuseResult<T>[]` derived from `query` (returns `[]` for empty/whitespace queries).
+- `instance`: the reactive `Fuse<T>` instance.
+- `search(query, searchOptions?)`: run an imperative search against the current `instance`.
+
 ### Component API (`<SvelteFuse>`)
 
 #### With `children` snippet (SSR-safe)
