@@ -34,4 +34,14 @@ describe('SSR & server-side usage', () => {
     expect(manual).toHaveLength(1);
     expect(manual[0].item.name).toBe('John Doe');
   });
+
+  test('returns empty results for whitespace-only queries', () => {
+    const fuse = createFuse({
+      list: ['alpha', 'beta'],
+      query: ' '
+    });
+
+    expect(fuse.result).toEqual([]);
+    expect(fuse.search('   ')).toEqual([]);
+  });
 });

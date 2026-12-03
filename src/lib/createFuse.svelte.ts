@@ -26,6 +26,10 @@ function resolve<V>(value: MaybeGetter<V>): V {
   return typeof value === 'function' ? (value as () => V)() : value;
 }
 
+function isEmptyQuery(query: string | Expression | undefined): boolean {
+  return query === undefined || (typeof query === 'string' && query.trim() === '');
+}
+
 export function createFuse<T>(config: CreateFuseOptions<T>): FuseController<T> {
   const instance = $derived(
     new Fuse(
@@ -37,12 +41,12 @@ export function createFuse<T>(config: CreateFuseOptions<T>): FuseController<T> {
 
   const result = $derived.by(() => {
     const query = config.query !== undefined ? resolve(config.query) : undefined;
-    if (query === undefined || query === '') {
+    if (isEmptyQuery(query)) {
       return [] as FuseResult<T>[];
     }
     const searchOptions =
       config.searchOptions !== undefined ? resolve(config.searchOptions) : undefined;
-    return instance.search(query, searchOptions);
+    return instance.search(query!, searchOptions);
   });
 
   return {
@@ -53,6 +57,9 @@ export function createFuse<T>(config: CreateFuseOptions<T>): FuseController<T> {
       return result;
     },
     search(query, searchOptions) {
+      if (isEmptyQuery(query)) {
+        return [] as FuseResult<T>[];
+      }
       const resolvedSearchOptions =
         searchOptions ??
         (config.searchOptions !== undefined ? resolve(config.searchOptions) : undefined);

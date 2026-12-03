@@ -9,20 +9,26 @@ test('updates both bound result and children snippet when query changes', async 
 
   const bound = screen.getByTestId('bound-results');
   const snippet = screen.getByTestId('snippet-results');
+  const uninitialized = screen.getByTestId('uninitialized-results');
 
   await expect.element(bound.getByText('Jane Doe')).toBeVisible();
   await expect.element(bound.getByText('John Doe')).not.toBeInTheDocument();
   await expect.element(snippet.getByText('Jane Doe')).toBeVisible();
   await expect.element(snippet.getByText('John Doe')).not.toBeInTheDocument();
+  await expect.element(uninitialized.getByText('Jane Doe')).toBeVisible();
+  await expect.element(uninitialized.getByText('John Doe')).not.toBeInTheDocument();
 });
 
-test('returns empty results when query is cleared or matches nothing', async () => {
+test('returns empty results when query is cleared, whitespace-only, or matches nothing', async () => {
   const screen = render(TestComponent);
   const input = screen.getByLabelText('Search', { exact: true });
   const bound = screen.getByTestId('bound-results');
 
   await input.fill('Jane');
   await expect.element(bound.getByText('Jane Doe')).toBeVisible();
+
+  await input.fill('   ');
+  await expect.element(bound.getByRole('listitem')).toHaveLength(0);
 
   await input.fill('zzzzzz');
   await expect.element(bound.getByText('Jane Doe')).not.toBeInTheDocument();

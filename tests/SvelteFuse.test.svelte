@@ -20,6 +20,7 @@
   let query = $state('');
   let searchOptions = $state<FuseSearchOptions | undefined>(undefined);
   let result = $state<ResultType<Contact>>([]);
+  let uninitializedResult = $state<ResultType<Contact>>();
 
   // Test createFuse with primitive list (no options) & expression query
   let tags = $state(['svelte', 'rust', 'typescript']);
@@ -61,8 +62,16 @@
   {/snippet}
 </SvelteFuse>
 
+<SvelteFuse list={contacts} {options} {query} bind:result={uninitializedResult} />
+
 <ul data-testid="bound-results">
   {#each result as match (match.refIndex)}
+    <li>{match.item.name}</li>
+  {/each}
+</ul>
+
+<ul data-testid="uninitialized-results">
+  {#each uninitializedResult ?? [] as match (match.refIndex)}
     <li>{match.item.name}</li>
   {/each}
 </ul>

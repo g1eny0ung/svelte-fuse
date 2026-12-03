@@ -127,7 +127,7 @@ You can view the [demo](https://svelte-fuse.vercel.app/) and its [source code](h
 | query         | `string \| Expression`     | `''`    | The search query (string or Fuse.js expression).    |
 | searchOptions | `FuseSearchOptions`        | —       | Optional Fuse.js search options (e.g. `{ limit }`). |
 | index         | `FuseIndex<T>`             | —       | Optional pre-generated Fuse.js index.               |
-| result        | `ResultType<T>` (bindable) | `[]`    | The search result (synced via `$effect.pre`).       |
+| result        | `ResultType<T>` (bindable) | —       | The search result (synced via `$effect.pre`).       |
 | children      | `Snippet<[ResultType<T>]>` | —       | Optional snippet receiving `result` (SSR-safe).     |
 
 ### Exported Types
