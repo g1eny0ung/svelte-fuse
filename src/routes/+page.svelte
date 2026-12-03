@@ -10,7 +10,10 @@
   let query = $state('');
   let result = $state<ResultType<Contact>>([]);
 
-  const handleAddKey = (key: string) => {
+  const hasQuery = $derived(query.trim().length > 0);
+  const displayedContacts = $derived(hasQuery ? result.map((d) => d.item) : contacts);
+
+  const handleToggleKey = (key: string) => {
     if (fuseOptions.keys.includes(key)) {
       fuseOptions.keys = fuseOptions.keys.filter((candidate) => candidate !== key);
     } else {
@@ -30,6 +33,7 @@
 
         <a
           href="https://github.com/g1eny0ung/svelte-fuse"
+          aria-label="GitHub"
           class="inline-flex items-center justify-center gap-1.5 rounded-lg border border-gray-200 px-5 py-3 text-gray-500 transition hover:bg-gray-50 hover:text-gray-700"
         >
           <img src="/logo-github.svg" alt="" class="size-4" />
@@ -47,18 +51,24 @@
           type="text"
           id="Search"
           placeholder="Search for..."
-          class="w-full rounded-md border-gray-200 py-2.5 pe-10 sm:text-sm"
+          class="w-full rounded-md border-gray-200 py-2.5 sm:text-sm"
           bind:value={query}
         />
       </div>
 
-      <span class="inline-flex overflow-scroll rounded-md border border-gray-200 bg-white">
+      <div
+        role="group"
+        aria-label="Searchable fields"
+        class="inline-flex overflow-x-auto rounded-md border border-gray-200 bg-white"
+      >
         {#each Object.keys(contacts[0]) as key (key)}
           {#if key !== 'id'}
             <button
+              type="button"
+              aria-pressed={fuseOptions.keys.includes(key)}
               class="inline-flex cursor-pointer items-center border-r border-gray-200 px-4 py-2 text-sm font-medium text-gray-700 last:border-r-0 hover:bg-gray-50"
               class:bg-gray-100={fuseOptions.keys.includes(key)}
-              onclick={() => handleAddKey(key)}
+              onclick={() => handleToggleKey(key)}
             >
               {#if fuseOptions.keys.includes(key)}
                 <CheckIcon aria-hidden="true" class="mr-3 size-4" strokeWidth={1.5} />
@@ -69,11 +79,11 @@
             </button>
           {/if}
         {/each}
-      </span>
+      </div>
     </div>
 
     <div class="overflow-x-auto rounded-lg border border-gray-200">
-      <SvelteFuse list={contacts} options={fuseOptions} bind:query bind:result />
+      <SvelteFuse list={contacts} options={fuseOptions} {query} bind:result />
 
       <table class="min-w-full divide-y-2 divide-gray-200 bg-white text-sm">
         <thead class="ltr:text-left rtl:text-right">
@@ -85,7 +95,7 @@
         </thead>
 
         <tbody class="divide-y divide-gray-200">
-          {#each result.length ? result.map((d) => d.item) : contacts as contact (contact.id)}
+          {#each displayedContacts as contact (contact.id)}
             <tr class="*:px-4 *:py-2 *:whitespace-nowrap odd:bg-gray-50">
               <td class="font-medium text-gray-900">{contact.id}</td>
               <td class="text-gray-700">{contact.name}</td>
@@ -96,6 +106,15 @@
               </td>
               <td class="text-gray-700">
                 {contact.birthday}
+              </td>
+            </tr>
+          {:else}
+            <tr>
+              <td
+                colspan={Object.keys(contacts[0]).length}
+                class="px-4 py-8 text-center text-gray-500"
+              >
+                No matching contacts found.
               </td>
             </tr>
           {/each}

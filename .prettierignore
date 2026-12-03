@@ -5,5 +5,12 @@ yarn.lock
 bun.lock
 bun.lockb
 
+# Build Output
+/dist/
+/build/
+/.svelte-kit/
+/.vercel/
+/.output/
+
 # Miscellaneous
 /static/
