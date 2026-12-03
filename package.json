@@ -16,7 +16,7 @@
   "license": "MIT",
   "scripts": {
     "dev": "vite dev",
-    "build": "vite build && npm run prepack",
+    "build": "vite build && pnpm run prepack",
     "preview": "vite preview",
     "prepare": "svelte-kit sync || echo ''",
     "prepack": "svelte-kit sync && svelte-package && publint",
@@ -27,14 +27,15 @@
     "test": "vitest",
     "test:run": "vitest --run"
   },
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "files": [
     "dist",
     "!dist/**/*.test.*",
     "!dist/**/*.spec.*"
   ],
-  "sideEffects": [
-    "**/*.css"
-  ],
+  "sideEffects": false,
   "svelte": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "type": "module",
@@ -77,7 +78,7 @@
     "vitest-browser-svelte": "^2.1.1"
   },
   "dependencies": {
-    "fuse.js": "^6.6.2"
+    "fuse.js": "^7.5.0"
   },
   "packageManager": "pnpm@11.18.0"
 }
