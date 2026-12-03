@@ -1,17 +1,21 @@
 <script lang="ts">
   import { Check as CheckIcon, Minus as MinusIcon } from '@lucide/svelte';
-  import SvelteFuse from '$lib/index.js';
-  import type { ResultType } from '$lib/index.js';
-  import { contacts, type Contact } from './data.js';
+  import { createFuse } from '$lib/index.js';
+  import { contacts } from './data.js';
 
   let fuseOptions = $state({
     keys: ['name']
   });
   let query = $state('');
-  let result = $state<ResultType<Contact>>([]);
+
+  const fuse = createFuse({
+    list: contacts,
+    options: () => fuseOptions,
+    query: () => query
+  });
 
   const hasQuery = $derived(query.trim().length > 0);
-  const displayedContacts = $derived(hasQuery ? result.map((d) => d.item) : contacts);
+  const displayedContacts = $derived(hasQuery ? fuse.result.map((d) => d.item) : contacts);
 
   const handleToggleKey = (key: string) => {
     if (fuseOptions.keys.includes(key)) {
@@ -83,8 +87,6 @@
     </div>
 
     <div class="overflow-x-auto rounded-lg border border-gray-200">
-      <SvelteFuse list={contacts} options={fuseOptions} {query} bind:result />
-
       <table class="min-w-full divide-y-2 divide-gray-200 bg-white text-sm">
         <thead class="ltr:text-left rtl:text-right">
           <tr>
