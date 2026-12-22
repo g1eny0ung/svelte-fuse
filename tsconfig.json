@@ -1,5 +1,5 @@
 {
-  "extends": "./.svelte-kit/tsconfig.json",
+  "extends": "$app/tsconfig",
   "compilerOptions": {
     "rewriteRelativeImportExtensions": true,
     "allowJs": true,
@@ -12,5 +12,7 @@
     "strict": true,
     "module": "ESNext",
     "moduleResolution": "Bundler"
-  }
+  },
+  "include": ["src", "tests", "*"],
+  "exclude": ["src/service-worker"]
 }

@@ -7,7 +7,7 @@
     Search as SearchIcon,
     X as ClearIcon
   } from '@lucide/svelte';
-  import { createFuse, type FuseResult, type IFuseOptions } from '$lib/index.js';
+  import { createFuse, type FuseResult, type IFuseOptions } from '#lib/index.js';
   import { contacts, type Contact } from './data.js';
   import { generateCodeSnippet, type ApiMode } from './codeGenerator.js';
   import { splitMatchSegments } from './highlight.js';
@@ -148,9 +148,9 @@
           </span>
         </div>
         <p class="mt-1.5 text-sm text-gray-500">
-          Interactive playground &amp; docs for <code class="font-mono text-gray-700"
-            >svelte-fuse</code
-          >. Tweak options on the left to test fuzzy search and generate live code.
+          Interactive playground &amp; docs for <code class="font-mono text-gray-700">
+            svelte-fuse
+          </code>. Tweak options on the left to test fuzzy search and generate live code.
         </p>
       </div>
 
@@ -210,7 +210,7 @@
             </div>
             <div role="group" aria-label="Searchable fields" class="flex flex-wrap gap-1.5">
               {#each searchableKeys as key (key)}
-                {@const active = keys.includes(key)}
+                {const active = $derived(keys.includes(key))}
                 <button
                   type="button"
                   aria-pressed={active}
@@ -461,9 +461,9 @@
                   {#if keys.length === 0}
                     Select at least one key in <code class="font-mono">options.keys</code> to search.
                   {:else}
-                    No matching contacts found for <strong class="font-medium text-gray-700"
-                      >"{query}"</strong
-                    >.
+                    No matching contacts found for <strong class="font-medium text-gray-700">
+                      "{query}"
+                    </strong>.
                   {/if}
                 </td>
               </tr>

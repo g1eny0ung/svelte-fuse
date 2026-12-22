@@ -1,5 +1,5 @@
 <script lang="ts">
-  import SvelteFuse from '$lib/index.js';
+  import SvelteFuse from '#lib/index.js';
 
   type Props = {
     query: string;

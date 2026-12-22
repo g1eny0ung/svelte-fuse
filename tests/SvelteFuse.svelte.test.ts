@@ -3,7 +3,7 @@ import { render } from 'vitest-browser-svelte';
 import TestComponent from './SvelteFuse.test.svelte';
 
 test('updates both bound result and children snippet when query changes', async () => {
-  const screen = render(TestComponent);
+  const screen = await render(TestComponent);
 
   await screen.getByLabelText('Search', { exact: true }).fill('Jane');
 
@@ -20,7 +20,7 @@ test('updates both bound result and children snippet when query changes', async 
 });
 
 test('returns empty results when query is cleared, whitespace-only, or matches nothing', async () => {
-  const screen = render(TestComponent);
+  const screen = await render(TestComponent);
   const input = screen.getByLabelText('Search', { exact: true });
   const bound = screen.getByTestId('bound-results');
 
@@ -38,7 +38,7 @@ test('returns empty results when query is cleared, whitespace-only, or matches n
 });
 
 test('reacts to dynamic list, options, and searchOptions updates', async () => {
-  const screen = render(TestComponent);
+  const screen = await render(TestComponent);
   const input = screen.getByLabelText('Search', { exact: true });
   const bound = screen.getByTestId('bound-results');
 
@@ -66,7 +66,7 @@ test('reacts to dynamic list, options, and searchOptions updates', async () => {
 });
 
 test('createFuse works with primitive arrays without options', async () => {
-  const screen = render(TestComponent);
+  const screen = await render(TestComponent);
   const tagInput = screen.getByLabelText('Tag search', { exact: true });
   const tagResults = screen.getByTestId('tag-results');
 

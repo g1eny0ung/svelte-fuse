@@ -5,7 +5,7 @@
     type FuseSearchOptions,
     type IFuseOptions,
     type ResultType
-  } from '$lib/index.js';
+  } from '#lib/index.js';
 
   type Contact = {
     name: string;

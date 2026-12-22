@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import { render } from 'svelte/server';
 import Fuse from 'fuse.js';
-import { createFuse } from '$lib/index.js';
+import { createFuse } from '#lib/index.js';
 import SsrComponent from './SvelteFuseSsr.test.svelte';
 
 describe('SSR & server-side usage', () => {

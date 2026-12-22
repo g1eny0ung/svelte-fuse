@@ -19,7 +19,6 @@
     query = '',
     searchOptions,
     index,
-    // eslint-disable-next-line no-useless-assignment -- result is a bindable output prop
     result = $bindable(),
     children
   }: Props = $props();
